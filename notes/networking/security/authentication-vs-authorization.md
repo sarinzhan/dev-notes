@@ -28,13 +28,9 @@ Authentication answers "who is calling" (401 when it fails); authorization answe
 | Size on the wire | tiny | tiny | 500 B – 2 KB on every request |
 | Pick when | browser app, one backend, want instant logout | few services, strict revocation (banking) | many services, gateway-validated, short-lived access tokens |
 
-### OAuth2 roles and flows
-- **Roles**: resource owner (user), client (the app wanting access), authorization server (Keycloak, Auth0, Entra ID), resource server (your API). Access tokens are for APIs; the ID token (OIDC) is for the client to know who logged in; refresh tokens get new access tokens.
-- **Authorization Code + PKCE**: browser/mobile apps. User is redirected to the IdP, logs in, comes back with a one-time `code`, the client exchanges it for tokens; PKCE (`code_verifier`/`code_challenge`) protects the code from interception so public clients need no secret. The only flow for user login today; Implicit and Resource Owner Password flows are deprecated in OAuth 2.1.
-- **Client Credentials**: service-to-service, no user. Client id + secret (or a private-key JWT, or mTLS) for an access token with scopes. Spring: `spring-security-oauth2-client` with `ClientRegistration` and an `OAuth2AuthorizedClientManager` adds the token to `RestClient`/`WebClient`.
-- **Device Code**: TVs, CLIs: show a code, user approves on a phone.
-- **Token exchange (RFC 8693)**: a service swaps an incoming user token for a downstream token with narrower scope; the proper fix for "forward the user's token everywhere".
-- **OIDC** on top: `openid` scope, ID token (JWT with `sub`, `iss`, `aud`, `nonce`), `/.well-known/openid-configuration` discovery document (issuer, JWKS URL, endpoints), `/userinfo`.
+### OAuth2 and OIDC
+- OAuth2 delegates API access to a client (access token); OIDC adds login on top (ID token). User logins use authorization code + PKCE, services use client credentials, an API calling another API as the user uses token exchange.
+- Roles, grants, PKCE, tokens and claims, discovery and logout are explained step by step in [[oauth2-oidc-primer]]; the Keycloak side is in [[keycloak-server-administration]].
 
 ### Scopes vs roles
 - **Scopes** describe what the client was granted (`esim:read`, `esim:activate`); **roles/permissions** describe what the user may do. An API checks both: the token must carry the scope and the user must have the right. Keycloak puts realm roles in `realm_access.roles`; Spring maps scopes to `SCOPE_x` authorities by default and needs a converter for roles ([[jwt-authentication]]).

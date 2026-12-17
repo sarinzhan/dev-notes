@@ -3173,6 +3173,19 @@
    ]
   },
   {
+   "id": "oauth2-oidc-primer",
+   "sec": "networking",
+   "sub": "security",
+   "title": "OAuth 2.0 and OpenID Connect primer",
+   "tags": [
+    "oauth2",
+    "oidc",
+    "security",
+    "tokens",
+    "jwt"
+   ]
+  },
+  {
    "id": "network-debugging-toolkit",
    "sec": "networking",
    "sub": "tools",
@@ -3539,6 +3552,19 @@
     "spring-security",
     "authentication",
     "tokens"
+   ]
+  },
+  {
+   "id": "keycloak-server-administration",
+   "sec": "spring",
+   "sub": "security",
+   "title": "Keycloak server administration for Java developers",
+   "tags": [
+    "keycloak",
+    "oauth2",
+    "oidc",
+    "spring-security",
+    "iam"
    ]
   },
   {
@@ -4780,6 +4806,10 @@
   },
   {
    "source": "api-security-checklist",
+   "target": "keycloak-server-administration"
+  },
+  {
+   "source": "api-security-checklist",
    "target": "mtls-and-service-to-service-auth"
   },
   {
@@ -4789,6 +4819,10 @@
   {
    "source": "api-security-checklist",
    "target": "network-access-to-databases"
+  },
+  {
+   "source": "api-security-checklist",
+   "target": "oauth2-oidc-primer"
   },
   {
    "source": "api-security-checklist",
@@ -5128,11 +5162,19 @@
   },
   {
    "source": "authentication-vs-authorization",
+   "target": "keycloak-server-administration"
+  },
+  {
+   "source": "authentication-vs-authorization",
    "target": "mtls-and-service-to-service-auth"
   },
   {
    "source": "authentication-vs-authorization",
    "target": "multi-tenancy-strategies"
+  },
+  {
+   "source": "authentication-vs-authorization",
+   "target": "oauth2-oidc-primer"
   },
   {
    "source": "authentication-vs-authorization",
@@ -7093,6 +7135,10 @@
   {
    "source": "cookies-sessions-and-cors",
    "target": "load-balancing"
+  },
+  {
+   "source": "cookies-sessions-and-cors",
+   "target": "oauth2-oidc-primer"
   },
   {
    "source": "cookies-sessions-and-cors",
@@ -11860,6 +11906,14 @@
   },
   {
    "source": "jwt-authentication",
+   "target": "keycloak-server-administration"
+  },
+  {
+   "source": "jwt-authentication",
+   "target": "oauth2-oidc-primer"
+  },
+  {
+   "source": "jwt-authentication",
    "target": "owasp-top-10-for-backend"
   },
   {
@@ -12089,6 +12143,30 @@
   {
    "source": "kernel-vs-user-mode",
    "target": "threads-basics"
+  },
+  {
+   "source": "keycloak-server-administration",
+   "target": "mtls-and-service-to-service-auth"
+  },
+  {
+   "source": "keycloak-server-administration",
+   "target": "oauth2-oidc-primer"
+  },
+  {
+   "source": "keycloak-server-administration",
+   "target": "spring-resources"
+  },
+  {
+   "source": "keycloak-server-administration",
+   "target": "spring-security-basics"
+  },
+  {
+   "source": "keycloak-server-administration",
+   "target": "testcontainers"
+  },
+  {
+   "source": "keycloak-server-administration",
+   "target": "workload-identity-and-secret-zero"
   },
   {
    "source": "kubernetes-basics",
@@ -12928,6 +13006,10 @@
   },
   {
    "source": "mtls-and-service-to-service-auth",
+   "target": "oauth2-oidc-primer"
+  },
+  {
+   "source": "mtls-and-service-to-service-auth",
    "target": "osi-and-tcp-ip-models"
   },
   {
@@ -13217,6 +13299,10 @@
   {
    "source": "numbers-bits-and-floating-point",
    "target": "value-objects-and-entities"
+  },
+  {
+   "source": "oauth2-oidc-primer",
+   "target": "spring-resources"
   },
   {
    "source": "object-class-and-reflection",

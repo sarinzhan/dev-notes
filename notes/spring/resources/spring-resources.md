@@ -43,6 +43,13 @@ Collected links and tools for the Spring section: interview question lists, deep
 ### Testing tools referenced in notes
 - WireMock, MockRestServiceServer, Testcontainers, Spring Cloud Contract, MockServer: see the comparison in [[rest-clients]] and [[testing-types-and-dev-cycles]].
 
+### Keycloak, OAuth 2.0 and OIDC
+- [Keycloak Server Administration Guide](https://www.keycloak.org/docs/latest/server_admin/): the source of [[keycloak-server-administration]].
+- [Keycloak Authorization Services Guide](https://www.keycloak.org/docs/latest/authorization_services/): resources, policies, permissions, policy enforcer.
+- [Keycloak Securing Applications](https://www.keycloak.org/docs/latest/securing_apps/): OIDC endpoints and the policy enforcer setup.
+- [Keycloak 26.8.0 release notes](https://www.keycloak.org/2026/10/keycloak-2680-released) and [26.8.3 release notes](https://www.keycloak.org/2026/12/keycloak-2683-released).
+- RFCs behind [[oauth2-oidc-primer]]: [RFC 6749 OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749), [RFC 7636 PKCE](https://datatracker.ietf.org/doc/html/rfc7636), [RFC 7519 JWT](https://datatracker.ietf.org/doc/html/rfc7519), [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html), [RFC 9700 OAuth 2.0 Security Best Current Practice](https://datatracker.ietf.org/doc/html/rfc9700).
+
 ### Spring for Apache Kafka
 - [Spring for Apache Kafka reference (4.2)](https://docs.spring.io/spring-kafka/reference/4.2/): the official reference that [[spring-kafka]] condenses.
 - [What's new / change history (4.2)](https://docs.spring.io/spring-kafka/reference/4.2/appendix/change-history.html): per-version changes; check it before upgrading.

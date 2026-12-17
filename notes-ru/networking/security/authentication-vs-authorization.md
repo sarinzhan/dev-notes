@@ -28,13 +28,9 @@ learned: 2026-10-27
 | Размер в сети | крошечный | крошечный | 500 Б – 2 КБ в каждом запросе |
 | Когда выбирать | браузерное приложение, один бэкенд, нужен мгновенный выход | мало сервисов, строгий отзыв (банкинг) | много сервисов, проверка на шлюзе, короткоживущие access-токены |
 
-### Роли и потоки OAuth2
-- **Роли**: владелец ресурса (resource owner, пользователь), клиент (client, приложение, которому нужен доступ), сервер авторизации (authorization server: Keycloak, Auth0, Entra ID), сервер ресурсов (resource server, твой API). Access-токены предназначены для API; ID token (OIDC) — для клиента, чтобы знать, кто вошёл; refresh-токены получают новые access-токены.
-- **Authorization Code + PKCE**: браузерные/мобильные приложения. Пользователя перенаправляют на IdP, он входит, возвращается с одноразовым `code`, клиент обменивает его на токены; PKCE (`code_verifier`/`code_challenge`) защищает code от перехвата, поэтому публичным клиентам не нужен секрет. Сегодня единственный поток для входа пользователя; потоки Implicit и Resource Owner Password объявлены устаревшими в OAuth 2.1.
-- **Client Credentials**: сервис-сервис, без пользователя. Client id + секрет (или JWT с закрытым ключом, или mTLS) в обмен на access-токен со scopes. Spring: `spring-security-oauth2-client` с `ClientRegistration` и `OAuth2AuthorizedClientManager` добавляет токен в `RestClient`/`WebClient`.
-- **Device Code**: телевизоры, CLI: показывается код, пользователь подтверждает на телефоне.
-- **Token exchange (RFC 8693)**: сервис обменивает входящий токен пользователя на токен для нижестоящего сервиса с более узким scope; правильное решение вместо «пробрасывать токен пользователя везде».
-- **OIDC** поверх: scope `openid`, ID token (JWT с `sub`, `iss`, `aud`, `nonce`), документ обнаружения `/.well-known/openid-configuration` (издатель, URL JWKS, эндпоинты), `/userinfo`.
+### OAuth2 и OIDC
+- OAuth2 делегирует клиенту доступ к API (access-токен); OIDC добавляет поверх вход пользователя (ID token). Вход пользователей — authorization code + PKCE, сервисы — client credentials, API, вызывающий другой API от имени пользователя, — token exchange.
+- Роли, grant'ы, PKCE, токены и claims, discovery и logout подробно разобраны в [[oauth2-oidc-primer]]; сторона Keycloak — в [[keycloak-server-administration]].
 
 ### Scopes и роли
 - **Scopes** описывают, что было выдано клиенту (`esim:read`, `esim:activate`); **роли/права** — что может делать пользователь. API проверяет оба: токен должен нести scope, а у пользователя должно быть право. Keycloak кладёт роли realm в `realm_access.roles`; Spring по умолчанию отображает scopes в authorities `SCOPE_x`, а для ролей нужен конвертер ([[jwt-authentication]]).
