@@ -108,6 +108,10 @@ Later (after April 2027), still under operating-systems:
 - [x] contract-testing-and-wiremock — consumer-driven contracts, WireMock for HTTP stubs
 - [x] testing-async-and-kafka-flows — Awaitility, embedded vs Testcontainers, time control
 - [x] spring-kafka — full Spring for Apache Kafka reference in one note (4.2.x): setup, topics, KafkaTemplate, @KafkaListener/containers/acks, serialization, error handling/@RetryableTopic, transactions, Kafka Streams, spring-kafka-test, Boot properties/security/observability; absorbed spring-kafka-consumer
+- [x] keycloak-server-administration — Keycloak 26.8 Server Administration guide from the Java side: realms, users, roles, groups, organizations, clients/scopes/mappers, auth flows, tokens/sessions, brokering/LDAP, admin client, Authorization Services, setting → code lookup
+
+## networking/security (added)
+- [x] oauth2-oidc-primer — OAuth 2.0 vs OIDC, roles, auth code + PKCE step by step, grants, tokens/JWT/claims, scopes, discovery, logout, glossary; OAuth part of authentication-vs-authorization moved here
 
 ## databases
 

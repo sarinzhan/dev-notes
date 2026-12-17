@@ -7631,11 +7631,13 @@
     "api-security-checklist",
     "cookies-sessions-and-cors",
     "jwt-authentication",
+    "keycloak-server-administration",
     "mtls-and-service-to-service-auth",
+    "oauth2-oidc-primer",
     "owasp-top-10-for-backend",
     "spring-security-basics"
    ],
-   "words": 1087,
+   "words": 949,
    "ru": "notes-ru/networking/security/authentication-vs-authorization.md",
    "title_ru": "Аутентификация и авторизация, токены и потоки OAuth2/OIDC"
   },
@@ -7700,6 +7702,32 @@
    "words": 1063,
    "ru": "notes-ru/networking/security/network-access-to-databases.md",
    "title_ru": "Сетевой контроль доступа к серверам баз данных"
+  },
+  {
+   "id": "oauth2-oidc-primer",
+   "sec": "networking",
+   "sub": "security",
+   "title": "OAuth 2.0 and OpenID Connect primer",
+   "tags": [
+    "oauth2",
+    "oidc",
+    "security",
+    "tokens",
+    "jwt"
+   ],
+   "learned": "2026-12-17",
+   "path": "notes/networking/security/oauth2-oidc-primer.md",
+   "links": [
+    "api-security-checklist",
+    "authentication-vs-authorization",
+    "cookies-sessions-and-cors",
+    "jwt-authentication",
+    "keycloak-server-administration",
+    "mtls-and-service-to-service-auth"
+   ],
+   "words": 2276,
+   "ru": "notes-ru/networking/security/oauth2-oidc-primer.md",
+   "title_ru": "Введение в OAuth 2.0 и OpenID Connect"
   },
   {
    "id": "network-debugging-toolkit",
@@ -8534,6 +8562,8 @@
    "links": [
     "architecture-resources",
     "devops-resources",
+    "keycloak-server-administration",
+    "oauth2-oidc-primer",
     "openapi-swagger",
     "rest-clients",
     "spring-aop",
@@ -8546,7 +8576,7 @@
     "spring-transactional",
     "testing-types-and-dev-cycles"
    ],
-   "words": 581,
+   "words": 652,
    "ru": "notes-ru/spring/resources/spring-resources.md",
    "title_ru": "Ресурсы по Spring: ссылки, инструменты и шаблоны"
   },
@@ -8573,6 +8603,34 @@
    "words": 767,
    "ru": "notes-ru/spring/security/jwt-authentication.md",
    "title_ru": "JWT-аутентификация в API на Spring Boot"
+  },
+  {
+   "id": "keycloak-server-administration",
+   "sec": "spring",
+   "sub": "security",
+   "title": "Keycloak server administration for Java developers",
+   "tags": [
+    "keycloak",
+    "oauth2",
+    "oidc",
+    "spring-security",
+    "iam"
+   ],
+   "learned": "2026-12-17",
+   "path": "notes/spring/security/keycloak-server-administration.md",
+   "links": [
+    "api-security-checklist",
+    "authentication-vs-authorization",
+    "jwt-authentication",
+    "mtls-and-service-to-service-auth",
+    "oauth2-oidc-primer",
+    "spring-security-basics",
+    "testcontainers",
+    "workload-identity-and-secret-zero"
+   ],
+   "words": 6059,
+   "ru": "notes-ru/spring/security/keycloak-server-administration.md",
+   "title_ru": "Администрирование Keycloak для Java-разработчика"
   },
   {
    "id": "spring-security-basics",

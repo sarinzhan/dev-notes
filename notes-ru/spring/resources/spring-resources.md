@@ -43,6 +43,13 @@ learned: 2026-10-22
 ### Инструменты тестирования, упомянутые в заметках
 - WireMock, MockRestServiceServer, Testcontainers, Spring Cloud Contract, MockServer: см. сравнение в [[rest-clients]] и [[testing-types-and-dev-cycles]].
 
+### Keycloak, OAuth 2.0 и OIDC
+- [Keycloak Server Administration Guide](https://www.keycloak.org/docs/latest/server_admin/): источник для [[keycloak-server-administration]].
+- [Keycloak Authorization Services Guide](https://www.keycloak.org/docs/latest/authorization_services/): ресурсы, политики, разрешения, policy enforcer.
+- [Keycloak Securing Applications](https://www.keycloak.org/docs/latest/securing_apps/): эндпоинты OIDC и настройка policy enforcer.
+- [Release notes Keycloak 26.8.0](https://www.keycloak.org/2026/10/keycloak-2680-released) и [26.8.3](https://www.keycloak.org/2026/12/keycloak-2683-released).
+- RFC, на которых держится [[oauth2-oidc-primer]]: [RFC 6749 OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749), [RFC 7636 PKCE](https://datatracker.ietf.org/doc/html/rfc7636), [RFC 7519 JWT](https://datatracker.ietf.org/doc/html/rfc7519), [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html), [RFC 9700 OAuth 2.0 Security Best Current Practice](https://datatracker.ietf.org/doc/html/rfc9700).
+
 ### Spring for Apache Kafka
 - [Справочник Spring for Apache Kafka (4.2)](https://docs.spring.io/spring-kafka/reference/4.2/): официальный справочник, который сжато пересказывает [[spring-kafka]].
 - [Что нового / история изменений (4.2)](https://docs.spring.io/spring-kafka/reference/4.2/appendix/change-history.html): изменения по версиям; смотри перед обновлением.
