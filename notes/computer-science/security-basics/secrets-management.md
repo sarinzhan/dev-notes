@@ -11,6 +11,7 @@ A secret is anything whose disclosure gives access: DB passwords, API keys, sign
 - **Git**: history is forever; a secret committed once and "removed" in the next commit is still in every clone and in the GitLab UI. If it happened, rotate the secret first, then rewrite history. Pre-commit scanners (gitleaks, GitLab Secret Detection, `detect-secrets`) catch the common patterns (`AKIA...`, `-----BEGIN PRIVATE KEY-----`, `password=`).
 - **Docker images**: a `COPY .env` or an `ENV DB_PASSWORD=` layer is readable with `docker history` and from any registry pull; build-time secrets go through `--mount=type=secret` ([[dockerfile-and-images]]).
 - **Logs, traces, error trackers**: a `toString()` of a config object, a logged `DataSource` URL with the password, an `Authorization` header in a request log, a heap dump from actuator ([[owasp-top-10-for-backend]]).
+- **Command line**: `-Dspring.datasource.password=...` or `--db.password=...` is visible to every user on the host through `ps` and `/proc/<pid>/cmdline`. What else leaks from a running JVM: [[jvm-process-hardening]].
 - **Client-side**: anything shipped to a browser or a mobile app is public, including "obfuscated" API keys.
 
 ### Delivery mechanisms
@@ -28,7 +29,7 @@ A secret is anything whose disclosure gives access: DB passwords, API keys, sign
 ### Identity instead of static credentials
 - The strongest pattern is no long-lived secret at all: the workload proves *who it is* (Kubernetes service account token, cloud IAM role, SPIFFE certificate, [[mtls-and-service-to-service-auth]]) and the secret manager hands out a **dynamic credential**: a Postgres role created on the fly with a 1-hour TTL, a cloud token valid for 15 minutes.
 - Rotation then becomes routine, not an incident. For static secrets, rotation must be designed in: two valid keys at once (old and new), consumers reload without restart, the old key is revoked after a grace period. Spring Cloud's `@RefreshScope`, HikariCP's `setPassword` on the running pool, or a JWKS endpoint with multiple `kid`s ([[jwt-authentication]]) are the application-side hooks.
-- Bootstrap problem ("secret zero"): the app needs a credential to talk to Vault. Solve it with the platform identity (K8s auth method, AWS IAM auth), not with another static token.
+- Bootstrap problem ("secret zero"): the app needs a credential to talk to Vault. Solve it with the platform identity (K8s auth method, AWS IAM auth), not with another static token. The full flow, the claims Vault checks, what a stolen token gives and AppRole for Docker Compose: [[workload-identity-and-secret-zero]].
 
 ### Operational rules
 - One secret per purpose and per environment; staging never shares a key with production.

@@ -2,6 +2,9 @@
 
 What was added or changed in the vault, newest first. One line per change, with the pull request in brackets.
 
+## 2026-12-17
+- **JVM security: 2 new notes** (EN + RU): **Protecting a running JVM process** (`java/jvm`: two threat models, what a heap dump leaks, attach/ptrace, `-D` in `ps`, hardening checklist, `char[]` vs `String`) and **Workload identity and the secret zero problem** (`security-basics`: K8s service account JWT → Vault, claims, stolen-token blast radius, AppRole, dynamic DB credentials). Secrets management links to both. [#40](https://github.com/sarinzhan/dev-notes/pull/40)
+
 ## 2026-11-25
 - **New note: Class loading, class loaders and parent delegation** (EN + RU, `java/jvm`): the 3 stages, Metaspace vs the `Class` object, when a class is loaded vs initialized, the loader table, parent delegation and where it is broken, a runnable demo with real output. Loading content moved here from Class initialization order, which now covers only the static/instance order. [#39](https://github.com/sarinzhan/dev-notes/pull/39)
 

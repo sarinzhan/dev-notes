@@ -97,9 +97,11 @@ Later (after April 2027), still under operating-systems:
 - [x] owasp-top-10-for-backend — injection, broken auth, SSRF, deserialization, secrets in logs
 - [x] secrets-management — env vars vs vaults, rotation, never in git
 - [x] homomorphic-encryption — computing on ciphertexts, PHE/FHE, why databases cannot use it yet (DB engineering course)
+- [x] workload-identity-and-secret-zero — secret zero, K8s service account JWT → Vault, claims, stolen-token blast radius, AppRole, dynamic DB creds
 
 ## java
-(existing section, unchanged; see `notes/java/`)
+(existing section; see `notes/java/`)
+- [x] jvm-process-hardening — two threat models, what heap dumps leak, ptrace/attach, -D in ps, char[] vs String, hardening checklist
 
 ## spring
 (existing section; `testing` grew with junit-and-mockito and testcontainers)

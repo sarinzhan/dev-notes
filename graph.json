@@ -1181,6 +1181,19 @@
    ]
   },
   {
+   "id": "workload-identity-and-secret-zero",
+   "sec": "computer-science",
+   "sub": "security-basics",
+   "title": "Workload identity and the secret zero problem",
+   "tags": [
+    "security",
+    "secrets",
+    "vault",
+    "kubernetes",
+    "identity"
+   ]
+  },
+  {
    "id": "data-modeling-for-services",
    "sec": "databases",
    "sub": "design",
@@ -2713,6 +2726,19 @@
     "stack",
     "metaspace",
     "memory-layout"
+   ]
+  },
+  {
+   "id": "jvm-process-hardening",
+   "sec": "java",
+   "sub": "jvm",
+   "title": "Protecting a running JVM process",
+   "tags": [
+    "java",
+    "jvm",
+    "security",
+    "hardening",
+    "secrets"
    ]
   },
   {
@@ -4749,6 +4775,10 @@
   },
   {
    "source": "api-security-checklist",
+   "target": "jvm-process-hardening"
+  },
+  {
+   "source": "api-security-checklist",
    "target": "mtls-and-service-to-service-auth"
   },
   {
@@ -6282,6 +6312,10 @@
   {
    "source": "class-loading",
    "target": "jvm-memory-areas"
+  },
+  {
+   "source": "class-loading",
+   "target": "jvm-process-hardening"
   },
   {
    "source": "class-loading",
@@ -7860,6 +7894,10 @@
    "target": "tls-handshake-and-certificates"
   },
   {
+   "source": "database-security-and-permissions",
+   "target": "workload-identity-and-secret-zero"
+  },
+  {
    "source": "database-wire-protocols",
    "target": "http-1-1-vs-2-vs-3"
   },
@@ -8865,6 +8903,10 @@
   },
   {
    "source": "docker-containers-and-resources",
+   "target": "jvm-process-hardening"
+  },
+  {
+   "source": "docker-containers-and-resources",
    "target": "kubernetes-basics"
   },
   {
@@ -9150,6 +9192,10 @@
   {
    "source": "docker-volumes-and-registry",
    "target": "storage-management"
+  },
+  {
+   "source": "dockerfile-and-images",
+   "target": "jvm-process-hardening"
   },
   {
    "source": "dockerfile-and-images",
@@ -10030,6 +10076,10 @@
   {
    "source": "garbage-collection",
    "target": "jvm-memory-areas"
+  },
+  {
+   "source": "garbage-collection",
+   "target": "jvm-process-hardening"
   },
   {
    "source": "garbage-collection",
@@ -11733,6 +11783,10 @@
   },
   {
    "source": "jvm-memory-areas",
+   "target": "jvm-process-hardening"
+  },
+  {
+   "source": "jvm-memory-areas",
    "target": "kubernetes-basics"
   },
   {
@@ -11770,6 +11824,26 @@
   {
    "source": "jvm-memory-areas",
    "target": "virtualization-and-containers"
+  },
+  {
+   "source": "jvm-process-hardening",
+   "target": "owasp-top-10-for-backend"
+  },
+  {
+   "source": "jvm-process-hardening",
+   "target": "secrets-management"
+  },
+  {
+   "source": "jvm-process-hardening",
+   "target": "strings-and-string-pool"
+  },
+  {
+   "source": "jvm-process-hardening",
+   "target": "virtualization-and-containers"
+  },
+  {
+   "source": "jvm-process-hardening",
+   "target": "workload-identity-and-secret-zero"
   },
   {
    "source": "jwt-authentication",
@@ -11810,6 +11884,10 @@
   {
    "source": "jwt-authentication",
    "target": "time-and-clocks"
+  },
+  {
+   "source": "jwt-authentication",
+   "target": "workload-identity-and-secret-zero"
   },
   {
    "source": "kafka-architecture",
@@ -12858,6 +12936,10 @@
   {
    "source": "mtls-and-service-to-service-auth",
    "target": "tls-key-exchange"
+  },
+  {
+   "source": "mtls-and-service-to-service-auth",
+   "target": "workload-identity-and-secret-zero"
   },
   {
    "source": "multi-leader-and-leaderless",
@@ -14158,6 +14240,10 @@
   {
    "source": "secrets-management",
    "target": "tls-key-exchange"
+  },
+  {
+   "source": "secrets-management",
+   "target": "workload-identity-and-secret-zero"
   },
   {
    "source": "service-communication-sync-vs-async",
