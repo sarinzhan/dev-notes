@@ -353,7 +353,7 @@
     "message-schema-evolution",
     "outbox-pattern",
     "spring-data-repositories",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "spring-transactional"
    ],
    "words": 941,
@@ -448,7 +448,7 @@
     "outbox-pattern",
     "rabbitmq-basics",
     "slo-sli-and-alerting",
-    "spring-kafka-consumer"
+    "spring-kafka"
    ],
    "words": 1107,
    "ru": "notes-ru/architecture/messaging/dead-letter-queues-and-retries.md",
@@ -476,7 +476,7 @@
     "redis-data-structures",
     "rest-and-http",
     "saga",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "spring-transactional"
    ],
    "words": 947,
@@ -688,7 +688,7 @@
     "logging-stacks",
     "otel-metric-types",
     "sebep-incident-analysis",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "system-design-basics"
    ],
    "words": 1086,
@@ -883,7 +883,7 @@
     "rabbitmq-basics",
     "solid",
     "spring-bean-lifecycle",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "spring-mvc-request-lifecycle",
     "spring-security-basics",
     "stream-api",
@@ -1113,7 +1113,7 @@
     "spring-bean-scopes-and-configuration",
     "spring-data-repositories",
     "spring-ioc-and-di",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "spring-transactional",
     "temporal-concepts",
     "testcontainers",
@@ -2801,7 +2801,7 @@
     "memory-management",
     "outbox-pattern",
     "spring-bean-lifecycle",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "threads-basics"
    ],
    "words": 1142,
@@ -2971,7 +2971,7 @@
     "saga",
     "schema-migrations-flyway-liquibase",
     "service-communication-sync-vs-async",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "spring-mvc-validation-and-uploads",
     "temporal-concepts",
     "type-systems",
@@ -4852,7 +4852,7 @@
     "sebep-incident-analysis",
     "secrets-management",
     "slo-sli-and-alerting",
-    "spring-kafka-consumer"
+    "spring-kafka"
    ],
    "words": 1022,
    "ru": "notes-ru/devops/observability/error-tracking-with-sentry.md",
@@ -5223,7 +5223,7 @@
     "message-queues-and-streams",
     "outbox-pattern",
     "postgres-indexes",
-    "spring-kafka-consumer"
+    "spring-kafka"
    ],
    "words": 962,
    "ru": "notes-ru/distributed-systems/fundamentals/delivery-guarantees.md",
@@ -5259,7 +5259,7 @@
     "rest-clients",
     "service-communication-sync-vs-async",
     "sockets-and-connection-pooling",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "tcp-handshake-and-connection-states"
    ],
    "words": 988,
@@ -5425,7 +5425,7 @@
     "leases-heartbeats-and-health",
     "rabbitmq-basics",
     "rate-limiting",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "spring-reactive-webclient-sse",
     "tcp-vs-udp"
    ],
@@ -5994,7 +5994,7 @@
    "links": [
     "completable-future",
     "hikaricp-pool-sizing",
-    "spring-kafka-consumer"
+    "spring-kafka"
    ],
    "words": 288,
    "ru": "notes-ru/java/concurrency/virtual-threads.md",
@@ -6224,7 +6224,7 @@
     "java-io-streams",
     "object-class-and-reflection",
     "rest-and-http",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "spring-mvc-request-lifecycle",
     "spring-transactional",
     "threads-basics"
@@ -6800,7 +6800,7 @@
     "kafka-producer",
     "outbox-pattern",
     "rabbitmq-basics",
-    "spring-kafka-consumer"
+    "spring-kafka"
    ],
    "words": 1362,
    "ru": "notes-ru/messaging/kafka/kafka-architecture.md",
@@ -6825,7 +6825,7 @@
     "kafka-producer",
     "outbox-pattern",
     "rabbitmq-basics",
-    "spring-kafka-consumer"
+    "spring-kafka"
    ],
    "words": 1271,
    "ru": "notes-ru/messaging/kafka/kafka-consumer.md",
@@ -6849,7 +6849,7 @@
     "kafka-architecture",
     "kafka-consumer",
     "outbox-pattern",
-    "spring-kafka-consumer"
+    "spring-kafka"
    ],
    "words": 1211,
    "ru": "notes-ru/messaging/kafka/kafka-producer.md",
@@ -6874,7 +6874,7 @@
     "kafka-consumer",
     "outbox-pattern",
     "rabbitmq-basics",
-    "spring-kafka-consumer"
+    "spring-kafka"
    ],
    "words": 1121,
    "ru": "notes-ru/messaging/rabbitmq/activemq-basics.md",
@@ -7356,7 +7356,7 @@
     "hikaricp-pool-sizing",
     "http-1-1-vs-2-vs-3",
     "nagle-and-delayed-ack",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "tcp-congestion-control",
     "tcp-segment-structure",
     "tcp-vs-udp",
@@ -8079,7 +8079,7 @@
     "otel-metric-types",
     "outbox-pattern",
     "saga",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "temporal-concepts",
     "testcontainers"
    ],
@@ -8466,7 +8466,7 @@
     "outbox-pattern",
     "postgres-isolation-levels",
     "spring-aop",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "transactions-acid-and-isolation"
    ],
    "words": 828,
@@ -8474,32 +8474,49 @@
    "title_ru": "@Transactional: как это работает на самом деле"
   },
   {
-   "id": "spring-kafka-consumer",
+   "id": "spring-kafka",
    "sec": "spring",
    "sub": "kafka",
-   "title": "Spring Kafka consumer basics",
+   "title": "Spring for Apache Kafka",
    "tags": [
     "kafka",
-    "messaging",
+    "spring-kafka",
     "spring-boot",
+    "messaging",
     "reliability"
    ],
-   "learned": "2026-10-08",
-   "path": "notes/spring/kafka/spring-kafka-consumer.md",
+   "learned": "2026-12-17",
+   "order": 1,
+   "aliases": [
+    "spring-kafka-consumer"
+   ],
+   "path": "notes/spring/kafka/spring-kafka.md",
    "links": [
+    "circuit-breaker",
+    "dead-letter-queues-and-retries",
+    "delivery-guarantees",
     "distributed-tracing",
     "esim-provisioning-platform",
+    "exactly-once-myth",
     "idempotency",
+    "junit-and-mockito",
     "kafka-architecture",
     "kafka-consumer",
     "kafka-producer",
+    "message-queues-and-streams",
+    "message-schema-evolution",
+    "observability-three-pillars",
     "outbox-pattern",
+    "raft-explained",
+    "secrets-management",
+    "spring-boot-properties-and-profiles",
     "spring-transactional",
-    "testcontainers"
+    "testcontainers",
+    "testing-async-and-kafka-flows"
    ],
-   "words": 819,
-   "ru": "notes-ru/spring/kafka/spring-kafka-consumer.md",
-   "title_ru": "Основы consumer'а в Spring Kafka"
+   "words": 5723,
+   "ru": "notes-ru/spring/kafka/spring-kafka.md",
+   "title_ru": "Spring for Apache Kafka"
   },
   {
    "id": "spring-resources",
@@ -8524,11 +8541,12 @@
     "spring-boot-properties-and-profiles",
     "spring-boot-starters-and-autoconfiguration",
     "spring-ioc-and-di",
+    "spring-kafka",
     "spring-security-basics",
     "spring-transactional",
     "testing-types-and-dev-cycles"
    ],
-   "words": 522,
+   "words": 581,
    "ru": "notes-ru/spring/resources/spring-resources.md",
    "title_ru": "Ресурсы по Spring: ссылки, инструменты и шаблоны"
   },
@@ -8574,7 +8592,7 @@
     "openapi-swagger",
     "rest-and-http",
     "spring-aop",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "spring-mvc-request-lifecycle"
    ],
    "words": 663,
@@ -8657,7 +8675,7 @@
     "maven",
     "outbox-pattern",
     "postgres-isolation-levels",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "testing-types-and-dev-cycles"
    ],
    "words": 951,
@@ -8686,7 +8704,7 @@
     "idempotency",
     "outbox-pattern",
     "spring-aop",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "spring-reactive-webclient-sse",
     "temporal-concepts",
     "testcontainers"
@@ -8714,7 +8732,7 @@
     "docker-socket-dind-dood",
     "jpa-persistence-context-and-entity-lifecycle",
     "rest-clients",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "spring-transactional"
    ],
    "words": 891,
@@ -8869,7 +8887,7 @@
    "links": [
     "completable-future",
     "rest-clients",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "spring-mvc-request-lifecycle",
     "virtual-threads"
    ],
@@ -9083,7 +9101,7 @@
     "service-communication-sync-vs-async",
     "sharding-strategies",
     "slo-sli-and-alerting",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "workflow-engines-vs-sagas"
    ],
    "words": 1126,
@@ -9120,7 +9138,7 @@
     "outbox-pattern",
     "rate-limiting",
     "requirements-and-constraints",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "websockets-sse-and-long-polling"
    ],
    "words": 1325,
@@ -9697,7 +9715,7 @@
     "rate-limiting",
     "saga",
     "service-communication-sync-vs-async",
-    "spring-kafka-consumer",
+    "spring-kafka",
     "spring-reactive-webclient-sse",
     "temporal-concepts",
     "testing-async-and-kafka-flows",

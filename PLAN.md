@@ -107,6 +107,7 @@ Later (after April 2027), still under operating-systems:
 (existing section; `testing` grew with junit-and-mockito and testcontainers)
 - [x] contract-testing-and-wiremock — consumer-driven contracts, WireMock for HTTP stubs
 - [x] testing-async-and-kafka-flows — Awaitility, embedded vs Testcontainers, time control
+- [x] spring-kafka — full Spring for Apache Kafka reference in one note (4.2.x): setup, topics, KafkaTemplate, @KafkaListener/containers/acks, serialization, error handling/@RetryableTopic, transactions, Kafka Streams, spring-kafka-test, Boot properties/security/observability; absorbed spring-kafka-consumer
 
 ## databases
 

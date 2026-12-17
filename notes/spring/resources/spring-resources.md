@@ -43,6 +43,13 @@ Collected links and tools for the Spring section: interview question lists, deep
 ### Testing tools referenced in notes
 - WireMock, MockRestServiceServer, Testcontainers, Spring Cloud Contract, MockServer: see the comparison in [[rest-clients]] and [[testing-types-and-dev-cycles]].
 
+### Spring for Apache Kafka
+- [Spring for Apache Kafka reference (4.2)](https://docs.spring.io/spring-kafka/reference/4.2/): the official reference that [[spring-kafka]] condenses.
+- [What's new / change history (4.2)](https://docs.spring.io/spring-kafka/reference/4.2/appendix/change-history.html): per-version changes; check it before upgrading.
+- [Testing Applications (4.2)](https://docs.spring.io/spring-kafka/reference/4.2/testing.html): `@EmbeddedKafka`, `KafkaTestUtils`, global embedded broker.
+- [Spring for Apache Kafka 4.2.0 release blog](https://spring.io/blog/2026/11/19/spring-kafka-4) and [4.0.0 GA blog](https://spring.io/blog/2025/11/18/spring-kafka-4/): what each release brought.
+- [API Javadoc](https://docs.spring.io/spring-kafka/api/).
+
 ## Pitfalls
 - Several of these links are Russian-language and some are old (2016-2020): verify every version-specific fact (Spring Security 6 config style, `jakarta.*`, `RestClient`) against the current reference docs before repeating it in an interview.
 - Generated admin panels expose every entity by default; put them behind [[spring-security-basics]] and never on a public host.

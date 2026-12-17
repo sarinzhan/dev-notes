@@ -43,6 +43,13 @@ learned: 2026-10-22
 ### Инструменты тестирования, упомянутые в заметках
 - WireMock, MockRestServiceServer, Testcontainers, Spring Cloud Contract, MockServer: см. сравнение в [[rest-clients]] и [[testing-types-and-dev-cycles]].
 
+### Spring for Apache Kafka
+- [Справочник Spring for Apache Kafka (4.2)](https://docs.spring.io/spring-kafka/reference/4.2/): официальный справочник, который сжато пересказывает [[spring-kafka]].
+- [Что нового / история изменений (4.2)](https://docs.spring.io/spring-kafka/reference/4.2/appendix/change-history.html): изменения по версиям; смотри перед обновлением.
+- [Testing Applications (4.2)](https://docs.spring.io/spring-kafka/reference/4.2/testing.html): `@EmbeddedKafka`, `KafkaTestUtils`, глобальный встроенный брокер.
+- [Блог о релизе Spring for Apache Kafka 4.2.0](https://spring.io/blog/2026/11/19/spring-kafka-4) и [блог о 4.0.0 GA](https://spring.io/blog/2025/11/18/spring-kafka-4/): что принёс каждый релиз.
+- [API Javadoc](https://docs.spring.io/spring-kafka/api/).
+
 ## Подводные камни
 - Многие из этих ссылок русскоязычные, а некоторые старые (2016–2020): проверяй каждый факт, зависящий от версии (стиль конфигурации Spring Security 6, `jakarta.*`, `RestClient`), по актуальной документации, прежде чем повторять его на собеседовании.
 - Сгенерированные админ-панели по умолчанию открывают доступ ко всем сущностям; закрывай их через [[spring-security-basics]] и никогда не размещай на публичном хосте.
