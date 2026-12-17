@@ -10,6 +10,8 @@ Spring for Apache Kafka (`spring-kafka`) wraps the Kafka clients in Spring idiom
 
 ## Key points
 
+![How a record moves: KafkaTemplate and ProducerFactory on the sending side, listener container and ConsumerFactory on the receiving side](assets/spring-kafka-send-receive-flow.png)
+
 ### Overview and setup
 Spring for Apache Kafka (`spring-kafka`) wraps the Kafka clients in Spring idioms: `KafkaTemplate` for sending (*Producer: KafkaTemplate*) and `@KafkaListener` methods driven by listener containers for receiving (*Consumer: @KafkaListener and containers*). Spring Boot auto-configures the factories, the template and `KafkaAdmin` from `spring.kafka.*`. The current line is 4.2.x (GA Nov 2026, Kafka clients 4.4, Spring Framework 7.1, Boot 4.2); 4.x is KRaft-only and dropped Spring Retry.
 

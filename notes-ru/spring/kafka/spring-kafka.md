@@ -8,6 +8,8 @@ Spring for Apache Kafka (`spring-kafka`) оборачивает клиенты K
 
 ## Основное
 
+![Путь записи: KafkaTemplate и ProducerFactory при отправке, контейнер слушателя и ConsumerFactory при приёме](assets/spring-kafka-send-receive-flow.png)
+
 ### Обзор и подключение
 Spring for Apache Kafka (`spring-kafka`) оборачивает клиенты Kafka в привычные для Spring приёмы: `KafkaTemplate` для отправки («Producer: KafkaTemplate») и методы `@KafkaListener`, которые вызывают контейнеры слушателей (listener containers), для приёма («Consumer: @KafkaListener и контейнеры»). Spring Boot сам настраивает фабрики, template и `KafkaAdmin` из `spring.kafka.*`. Актуальная ветка — 4.2.x (GA в ноябре 2026, клиенты Kafka 4.4, Spring Framework 7.1, Boot 4.2); 4.x работает только с KRaft и отказалась от Spring Retry.
 
