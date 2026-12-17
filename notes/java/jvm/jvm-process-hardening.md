@@ -36,7 +36,8 @@ JVM security has two different threat models. The verifier, class loaders and mo
 - Heap dumps copied to a laptop or attached to a ticket "for analysis" carry production PII and credentials with them.
 
 ### Hardening checklist
-- One dedicated non-root OS user per service, used by nothing else; in containers, a read-only root filesystem and dropped capabilities ([[docker-containers-and-resources]]).
+- **Never run the application as root.** One dedicated non-root OS user per service, used by nothing else. In Docker: `USER app` in the Dockerfile ([[dockerfile-and-images]]); in Kubernetes: `runAsNonRoot: true`, `allowPrivilegeEscalation: false`. A root process that gets an RCE gives the attacker the whole host, not one service.
+- **Isolate each service**: its own container, a read-only root filesystem, `--cap-drop ALL`, no `--privileged`, no mounted Docker socket, and a network where it can reach only what it needs ([[docker-containers-and-resources]], [[virtualization-and-containers]]). One compromised service must not see another service's files, memory or database.
 - `kernel.yama.ptrace_scope = 2` (only admins may attach) or `3` (no attach at all) on the host.
 - `-XX:+DisableAttachMechanism`: `jcmd`, `jmap` and `jstack` can no longer attach. Plan diagnostics in advance: start JFR at launch and keep the OOM dump path.
 - `HeapDumpPath` in a `0700` directory owned by the app user; treat dumps as secrets, ship them to restricted storage and delete them.

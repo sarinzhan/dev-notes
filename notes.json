@@ -6706,14 +6706,16 @@
     "api-security-checklist",
     "class-loading",
     "docker-containers-and-resources",
+    "dockerfile-and-images",
     "garbage-collection",
     "jvm-memory-areas",
     "owasp-top-10-for-backend",
     "secrets-management",
     "strings-and-string-pool",
+    "virtualization-and-containers",
     "workload-identity-and-secret-zero"
    ],
-   "words": 958,
+   "words": 1028,
    "ru": "notes-ru/java/jvm/jvm-process-hardening.md",
    "title_ru": "Защита работающего процесса JVM"
   },

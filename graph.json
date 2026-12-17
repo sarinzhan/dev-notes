@@ -9195,6 +9195,10 @@
   },
   {
    "source": "dockerfile-and-images",
+   "target": "jvm-process-hardening"
+  },
+  {
+   "source": "dockerfile-and-images",
    "target": "kubernetes-basics"
   },
   {
@@ -11832,6 +11836,10 @@
   {
    "source": "jvm-process-hardening",
    "target": "strings-and-string-pool"
+  },
+  {
+   "source": "jvm-process-hardening",
+   "target": "virtualization-and-containers"
   },
   {
    "source": "jvm-process-hardening",
