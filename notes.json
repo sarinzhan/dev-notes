@@ -3191,15 +3191,17 @@
     "api-security-checklist",
     "docker-swarm",
     "dockerfile-and-images",
+    "jvm-process-hardening",
     "jwt-authentication",
     "kubernetes-basics",
     "mtls-and-service-to-service-auth",
     "owasp-top-10-for-backend",
     "spring-boot-properties-and-profiles",
     "symmetric-and-asymmetric-crypto",
-    "testcontainers"
+    "testcontainers",
+    "workload-identity-and-secret-zero"
    ],
-   "words": 1040,
+   "words": 1084,
    "ru": "notes-ru/computer-science/security-basics/secrets-management.md",
    "title_ru": "Управление секретами"
   },
@@ -3229,6 +3231,31 @@
    "words": 1135,
    "ru": "notes-ru/computer-science/security-basics/symmetric-and-asymmetric-crypto.md",
    "title_ru": "Симметричная и асимметричная криптография"
+  },
+  {
+   "id": "workload-identity-and-secret-zero",
+   "sec": "computer-science",
+   "sub": "security-basics",
+   "title": "Workload identity and the secret zero problem",
+   "tags": [
+    "security",
+    "secrets",
+    "vault",
+    "kubernetes",
+    "identity"
+   ],
+   "learned": "2026-12-17",
+   "path": "notes/computer-science/security-basics/workload-identity-and-secret-zero.md",
+   "links": [
+    "database-security-and-permissions",
+    "jvm-process-hardening",
+    "jwt-authentication",
+    "mtls-and-service-to-service-auth",
+    "secrets-management"
+   ],
+   "words": 907,
+   "ru": "notes-ru/computer-science/security-basics/workload-identity-and-secret-zero.md",
+   "title_ru": "Идентичность рабочей нагрузки и проблема secret zero"
   },
   {
    "id": "data-modeling-for-services",
@@ -6660,6 +6687,35 @@
    "words": 1039,
    "ru": "notes-ru/java/jvm/jvm-memory-areas.md",
    "title_ru": "Области памяти JVM"
+  },
+  {
+   "id": "jvm-process-hardening",
+   "sec": "java",
+   "sub": "jvm",
+   "title": "Protecting a running JVM process",
+   "tags": [
+    "java",
+    "jvm",
+    "security",
+    "hardening",
+    "secrets"
+   ],
+   "learned": "2026-12-17",
+   "path": "notes/java/jvm/jvm-process-hardening.md",
+   "links": [
+    "api-security-checklist",
+    "class-loading",
+    "docker-containers-and-resources",
+    "garbage-collection",
+    "jvm-memory-areas",
+    "owasp-top-10-for-backend",
+    "secrets-management",
+    "strings-and-string-pool",
+    "workload-identity-and-secret-zero"
+   ],
+   "words": 958,
+   "ru": "notes-ru/java/jvm/jvm-process-hardening.md",
+   "title_ru": "Защита работающего процесса JVM"
   },
   {
    "id": "reference-types",
