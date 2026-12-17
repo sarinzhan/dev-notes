@@ -3,6 +3,7 @@
 What was added or changed in the vault, newest first. One line per change, with the pull request in brackets.
 
 ## 2026-12-17
+- **Spring for Apache Kafka: one full reference note** (EN + RU), `spring/kafka/spring-kafka`: 4.2.x versions and 4.x changes, topics, `KafkaTemplate` (routing, request/reply), `@KafkaListener` and containers, ack modes, seeking, share consumers, JSON with Jackson 3, `DefaultErrorHandler`, DLT and `@RetryableTopic`, transactions, Kafka Streams, spring-kafka-test, Boot properties, security, observability. The old Spring Kafka consumer note is merged into it. STYLE.md: dropped the 300–900 words limit, long topics stay in one note. [#41](https://github.com/sarinzhan/dev-notes/pull/41)
 - **JVM security: 2 new notes** (EN + RU): **Protecting a running JVM process** (`java/jvm`: two threat models, what a heap dump leaks, attach/ptrace, `-D` in `ps`, hardening checklist, `char[]` vs `String`) and **Workload identity and the secret zero problem** (`security-basics`: K8s service account JWT → Vault, claims, stolen-token blast radius, AppRole, dynamic DB credentials). Secrets management links to both. [#40](https://github.com/sarinzhan/dev-notes/pull/40)
 
 ## 2026-11-25

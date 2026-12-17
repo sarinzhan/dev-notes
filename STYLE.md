@@ -34,7 +34,7 @@ One short, realistic, compilable code block (java / sql / yaml / bash). Not toy 
 - English, written for a backend developer who already knows the basics. Plain, direct sentences. No filler ("it is worth noting").
 - Translate the Russian source faithfully, keep its facts and explanations, but fix errors and fill obvious gaps (mark nothing as "to be written" — write it). Where the source says "дописать"/"to add", add it.
 - Use correct current facts (Java 21/24, Spring Boot 3.x, Postgres 16, Kafka 3.x+) and say which version introduced a feature when it matters.
-- One note = one topic, 300–900 words. Split a long chapter into several notes; merge tiny questions into one.
+- One note = one topic, any length. Keep a long topic in one note rather than splitting it; merge tiny questions into one.
 
 ## Links
 - Wikilinks: `[[note-id]]` or `[[note-id|label text]]`. Link generously to related notes, including ones in other sections.

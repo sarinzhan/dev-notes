@@ -3505,14 +3505,15 @@
    ]
   },
   {
-   "id": "spring-kafka-consumer",
+   "id": "spring-kafka",
    "sec": "spring",
    "sub": "kafka",
-   "title": "Spring Kafka consumer basics",
+   "title": "Spring for Apache Kafka",
    "tags": [
     "kafka",
-    "messaging",
+    "spring-kafka",
     "spring-boot",
+    "messaging",
     "reliability"
    ]
   },
@@ -4087,7 +4088,7 @@
   },
   {
    "source": "activemq-basics",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "actor-and-message-passing-models",
@@ -5083,7 +5084,7 @@
   },
   {
    "source": "async-processing-and-event-driven-scaling",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "async-processing-and-event-driven-scaling",
@@ -5395,7 +5396,7 @@
   },
   {
    "source": "backpressure-and-flow-control",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "backpressure-and-flow-control",
@@ -5455,7 +5456,7 @@
   },
   {
    "source": "behavioral-patterns",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "behavioral-patterns",
@@ -6260,6 +6261,10 @@
   {
    "source": "circuit-breaker",
    "target": "spring-aop"
+  },
+  {
+   "source": "circuit-breaker",
+   "target": "spring-kafka"
   },
   {
    "source": "circuit-breaker",
@@ -8079,7 +8084,7 @@
   },
   {
    "source": "dead-letter-queues-and-retries",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "dead-letter-queues-and-retries",
@@ -8163,7 +8168,7 @@
   },
   {
    "source": "delivery-guarantees",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "delivery-guarantees",
@@ -8775,7 +8780,7 @@
   },
   {
    "source": "distributed-tracing",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "distributed-tracing",
@@ -9267,7 +9272,7 @@
   },
   {
    "source": "domain-events-and-integration-events",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "domain-events-and-integration-events",
@@ -9503,7 +9508,7 @@
   },
   {
    "source": "error-handling-strategies",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "error-handling-strategies",
@@ -9555,7 +9560,7 @@
   },
   {
    "source": "error-tracking-with-sentry",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "esim-provisioning-platform",
@@ -9607,7 +9612,7 @@
   },
   {
    "source": "esim-provisioning-platform",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "esim-provisioning-platform",
@@ -9751,6 +9756,10 @@
   },
   {
    "source": "exactly-once-myth",
+   "target": "spring-kafka"
+  },
+  {
+   "source": "exactly-once-myth",
    "target": "testing-async-and-kafka-flows"
   },
   {
@@ -9779,7 +9788,7 @@
   },
   {
    "source": "exceptions",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "exceptions",
@@ -9963,7 +9972,7 @@
   },
   {
    "source": "failure-modes-and-timeouts",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "failure-modes-and-timeouts",
@@ -10507,7 +10516,7 @@
   },
   {
    "source": "head-of-line-blocking",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "head-of-line-blocking",
@@ -10623,7 +10632,7 @@
   },
   {
    "source": "hexagonal-architecture",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "hexagonal-architecture",
@@ -11155,7 +11164,7 @@
   },
   {
    "source": "idempotency",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "idempotency",
@@ -11763,6 +11772,10 @@
   },
   {
    "source": "junit-and-mockito",
+   "target": "spring-kafka"
+  },
+  {
+   "source": "junit-and-mockito",
    "target": "testcontainers"
   },
   {
@@ -11951,7 +11964,7 @@
   },
   {
    "source": "kafka-architecture",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "kafka-architecture",
@@ -12003,7 +12016,7 @@
   },
   {
    "source": "kafka-consumer",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "kafka-consumer",
@@ -12035,7 +12048,7 @@
   },
   {
    "source": "kafka-producer",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "kafka-producer",
@@ -12723,7 +12736,7 @@
   },
   {
    "source": "message-queues-and-streams",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "message-queues-and-streams",
@@ -12744,6 +12757,10 @@
   {
    "source": "message-schema-evolution",
    "target": "schema-migrations-flyway-liquibase"
+  },
+  {
+   "source": "message-schema-evolution",
+   "target": "spring-kafka"
   },
   {
    "source": "message-schema-evolution",
@@ -13179,7 +13196,7 @@
   },
   {
    "source": "notifications-and-push",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "notifications-and-push",
@@ -13240,6 +13257,10 @@
   {
    "source": "observability-three-pillars",
    "target": "spring-boot-starters-and-autoconfiguration"
+  },
+  {
+   "source": "observability-three-pillars",
+   "target": "spring-kafka"
   },
   {
    "source": "oop-principles",
@@ -13439,7 +13460,7 @@
   },
   {
    "source": "outbox-pattern",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "outbox-pattern",
@@ -13931,6 +13952,10 @@
   },
   {
    "source": "raft-explained",
+   "target": "spring-kafka"
+  },
+  {
+   "source": "raft-explained",
    "target": "time-and-clocks"
   },
   {
@@ -14231,6 +14256,10 @@
   },
   {
    "source": "secrets-management",
+   "target": "spring-kafka"
+  },
+  {
+   "source": "secrets-management",
    "target": "symmetric-and-asymmetric-crypto"
   },
   {
@@ -14271,7 +14300,7 @@
   },
   {
    "source": "signals-and-process-lifecycle",
-   "target": "spring-kafka-consumer"
+   "target": "spring-kafka"
   },
   {
    "source": "signals-and-process-lifecycle",
@@ -14471,6 +14500,10 @@
   },
   {
    "source": "spring-boot-properties-and-profiles",
+   "target": "spring-kafka"
+  },
+  {
+   "source": "spring-boot-properties-and-profiles",
    "target": "spring-resources"
   },
   {
@@ -14514,31 +14547,35 @@
    "target": "topological-sort-and-union-find"
   },
   {
-   "source": "spring-kafka-consumer",
+   "source": "spring-kafka",
    "target": "spring-reactive-webclient-sse"
   },
   {
-   "source": "spring-kafka-consumer",
+   "source": "spring-kafka",
+   "target": "spring-resources"
+  },
+  {
+   "source": "spring-kafka",
    "target": "spring-security-basics"
   },
   {
-   "source": "spring-kafka-consumer",
+   "source": "spring-kafka",
    "target": "spring-transactional"
   },
   {
-   "source": "spring-kafka-consumer",
+   "source": "spring-kafka",
    "target": "testcontainers"
   },
   {
-   "source": "spring-kafka-consumer",
+   "source": "spring-kafka",
    "target": "testing-async-and-kafka-flows"
   },
   {
-   "source": "spring-kafka-consumer",
+   "source": "spring-kafka",
    "target": "testing-types-and-dev-cycles"
   },
   {
-   "source": "spring-kafka-consumer",
+   "source": "spring-kafka",
    "target": "virtual-threads"
   },
   {
