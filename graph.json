@@ -3580,6 +3580,19 @@
    ]
   },
   {
+   "id": "spring-security-keycloak",
+   "sec": "spring",
+   "sub": "security",
+   "title": "Spring Security with Keycloak",
+   "tags": [
+    "keycloak",
+    "spring-security",
+    "oauth2",
+    "oidc",
+    "jwt"
+   ]
+  },
+  {
    "id": "contract-testing-and-wiremock",
    "sec": "spring",
    "sub": "testing",
@@ -11942,6 +11955,10 @@
   },
   {
    "source": "jwt-authentication",
+   "target": "spring-security-keycloak"
+  },
+  {
+   "source": "jwt-authentication",
    "target": "symmetric-and-asymmetric-crypto"
   },
   {
@@ -12159,6 +12176,10 @@
   {
    "source": "keycloak-server-administration",
    "target": "spring-security-basics"
+  },
+  {
+   "source": "keycloak-server-administration",
+   "target": "spring-security-keycloak"
   },
   {
    "source": "keycloak-server-administration",
@@ -13303,6 +13324,10 @@
   {
    "source": "oauth2-oidc-primer",
    "target": "spring-resources"
+  },
+  {
+   "source": "oauth2-oidc-primer",
+   "target": "spring-security-keycloak"
   },
   {
    "source": "object-class-and-reflection",
@@ -14719,6 +14744,14 @@
   {
    "source": "spring-resources",
    "target": "testing-types-and-dev-cycles"
+  },
+  {
+   "source": "spring-security-basics",
+   "target": "spring-security-keycloak"
+  },
+  {
+   "source": "spring-security-keycloak",
+   "target": "testcontainers"
   },
   {
    "source": "spring-transactional",

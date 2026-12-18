@@ -2,6 +2,9 @@
 
 What was added or changed in the vault, newest first. One line per change, with the pull request in brackets.
 
+## 2026-12-18
+- **New note: Spring Security with Keycloak** (EN + RU, `spring/security`): Spring Security 7.2 + Keycloak 26.8 from the Spring side — resource server with a Keycloak role converter and `aud` check, method security, `oauth2Login()` / BFF with RP-initiated and back-channel logout, PKCE, client credentials with `RestClient`, token relay vs token exchange, `spring-security-test` and Testcontainers, Boot properties, production checklist, troubleshooting; 1 animation of all the flows. Keycloak server administration: more `keycloak-admin-client` gotchas (client UUID lookup, temporary passwords, RESTEasy clashes, SCIM). [#44](https://github.com/sarinzhan/dev-notes/pull/44)
+
 ## 2026-12-17
 - **Keycloak + OAuth/OIDC: 2 new notes** (EN + RU). **Keycloak server administration for Java developers** (`spring/security`, Keycloak 26.8: realms, roles, groups, organizations, clients and mappers, auth flows and step-up, tokens and sessions, brokering and LDAP, `keycloak-admin-client`, Authorization Services, admin setting → Java code lookup) and **OAuth 2.0 and OpenID Connect primer** (`networking/security`: roles, auth code + PKCE in 11 steps, grants, JWT and claims, scopes, discovery, logout, glossary). The OAuth part of Authentication vs authorization is now a short pointer to the primer. [#43](https://github.com/sarinzhan/dev-notes/pull/43)
 - **Spring for Apache Kafka: send/receive diagram** at the top of the note (template → producer factory → cluster → consumer factory → listener container → `@KafkaListener`). [#42](https://github.com/sarinzhan/dev-notes/pull/42)
