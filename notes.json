@@ -8625,10 +8625,11 @@
     "mtls-and-service-to-service-auth",
     "oauth2-oidc-primer",
     "spring-security-basics",
+    "spring-security-keycloak",
     "testcontainers",
     "workload-identity-and-secret-zero"
    ],
-   "words": 6059,
+   "words": 6199,
    "ru": "notes-ru/spring/security/keycloak-server-administration.md",
    "title_ru": "Администрирование Keycloak для Java-разработчика"
   },
@@ -8656,6 +8657,31 @@
    "words": 663,
    "ru": "notes-ru/spring/security/spring-security-basics.md",
    "title_ru": "Spring Security 6: цепочка фильтров, аутентификация и авторизация"
+  },
+  {
+   "id": "spring-security-keycloak",
+   "sec": "spring",
+   "sub": "security",
+   "title": "Spring Security with Keycloak",
+   "tags": [
+    "keycloak",
+    "spring-security",
+    "oauth2",
+    "oidc",
+    "jwt"
+   ],
+   "learned": "2026-12-18",
+   "path": "notes/spring/security/spring-security-keycloak.md",
+   "links": [
+    "jwt-authentication",
+    "keycloak-server-administration",
+    "oauth2-oidc-primer",
+    "spring-security-basics",
+    "testcontainers"
+   ],
+   "words": 2739,
+   "ru": "notes-ru/spring/security/spring-security-keycloak.md",
+   "title_ru": "Spring Security с Keycloak"
   },
   {
    "id": "contract-testing-and-wiremock",

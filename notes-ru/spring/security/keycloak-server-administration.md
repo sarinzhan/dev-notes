@@ -4,7 +4,7 @@ tags: [keycloak, oauth2, oidc, spring-security, iam]
 learned: 2026-12-17
 ---
 ## Кратко
-Keycloak — сервер управления идентификацией и доступом (IAM): он выполняет вход пользователей (пароли, OTP, passkeys, внешние IdP, LDAP) и выпускает токены OIDC/SAML для зарегистрированных **клиентов**. Всё, что администратор настраивает в **realm** (роли, группы, client scopes, mappers, flows, таймауты), попадает либо в claims токенов, которые читает твой Java-код, либо в параметры запросов, которые отправляет приложение, либо в вызовы, которые код делает через `keycloak-admin-client`. Здесь Server Administration guide прочитан именно с этой стороны, для Keycloak **26.8.x** (последний патч 26.8.3, декабрь 2026); установка и эксплуатация сервера не рассматриваются. Протокольная база (grant'ы, PKCE, токены, scopes, logout) — в [[oauth2-oidc-primer]]; основы подключения Spring — в [[jwt-authentication]] и [[spring-security-basics]].
+Keycloak — сервер управления идентификацией и доступом (IAM): он выполняет вход пользователей (пароли, OTP, passkeys, внешние IdP, LDAP) и выпускает токены OIDC/SAML для зарегистрированных **клиентов**. Всё, что администратор настраивает в **realm** (роли, группы, client scopes, mappers, flows, таймауты), попадает либо в claims токенов, которые читает твой Java-код, либо в параметры запросов, которые отправляет приложение, либо в вызовы, которые код делает через `keycloak-admin-client`. Здесь Server Administration guide прочитан именно с этой стороны, для Keycloak **26.8.x** (последний патч 26.8.3, декабрь 2026); установка и эксплуатация сервера не рассматриваются. Протокольная база (grant'ы, PKCE, токены, scopes, logout) — в [[oauth2-oidc-primer]]; вся сторона Spring (resource server, конвертер ролей, вход, вызовы сервисов, тесты) — в [[spring-security-keycloak]]; основы Spring — в [[jwt-authentication]] и [[spring-security-basics]].
 
 ## Основное
 
@@ -485,6 +485,11 @@ RealmResource realm = keycloak.realm("demo");
 ```
 - Объектная модель повторяет дерево URL: `realm.users()`, `realm.clients()`, `realm.roles()`, `realm.groups()`, `realm.identityProviders()`, `realm.organizations()`, `realm.clientScopes()`, `realm.flows()`. Каждый возвращает прокси ресурса JAX-RS; `toRepresentation()` читает, `update(rep)` записывает.
 - `create(...)` возвращает `Response`: закрой его, проверь `201` и получи новый id через `CreatedResponseUtil.getCreatedId`. Ошибки бросают подклассы `WebApplicationException` (`NotFoundException`, `ClientErrorException` со статусом 409 для дубликатов).
+- Как Spring-бин объявляй его с `@Bean(destroyMethod = "close")`, чтобы HTTP-клиент освобождался; настройки подключения — твои собственные свойства (например, `keycloak.admin.*`), библиотека не читает конфигурацию Spring. `serverUrl` — базовый URL без `/realms`.
+- Операции уровня клиента принимают внутренний UUID клиента, а не его `clientId`: сначала найди его через `realm.clients().findByClientId("orders-api").getFirst().getId()`, затем `realm.users().get(userId).roles().clientLevel(uuid).add(List.of(role))`.
+- Учётные данные с `setTemporary(true)` заставляют сменить пароль при первом входе; `realm.users().get(userId).executeActionsEmail(List.of("VERIFY_EMAIL"))` отправляет письмо с обязательными действиями (нужен настроенный SMTP).
+- Клиент работает на RESTEasy; если он конфликтует с Jersey или другим стеком JAX-RS в classpath, исключи конфликтующий провайдер.
+- Каждый вызов — это HTTP round trip: кэшируй часто читаемые данные. Прежде чем писать свою синхронизацию пользователей, проверь, не покрывает ли это SCIM API (поддерживается с 26.8).
 
 #### kcadm.sh (Admin CLI)
 Полезен в CI и скриптах настройки рядом с Java-проектом:

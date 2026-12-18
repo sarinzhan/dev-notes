@@ -4,7 +4,7 @@ tags: [keycloak, oauth2, oidc, spring-security, iam]
 learned: 2026-12-17
 ---
 ## TL;DR
-Keycloak is an identity and access management server: it logs users in (passwords, OTP, passkeys, external IdPs, LDAP) and issues OIDC/SAML tokens to registered **clients**. Everything an admin sets in a **realm** (roles, groups, client scopes, mappers, flows, timeouts) ends up as claims in the tokens your Java code reads, as request parameters your app sends, or as calls your code makes through `keycloak-admin-client`. This note reads the Server Administration guide from that side and targets Keycloak **26.8.x** (latest patch 26.8.3, Dec 2026); installing and operating the server are out of scope. The protocol background (grants, PKCE, tokens, scopes, logout) is in [[oauth2-oidc-primer]]; Spring wiring basics are in [[jwt-authentication]] and [[spring-security-basics]].
+Keycloak is an identity and access management server: it logs users in (passwords, OTP, passkeys, external IdPs, LDAP) and issues OIDC/SAML tokens to registered **clients**. Everything an admin sets in a **realm** (roles, groups, client scopes, mappers, flows, timeouts) ends up as claims in the tokens your Java code reads, as request parameters your app sends, or as calls your code makes through `keycloak-admin-client`. This note reads the Server Administration guide from that side and targets Keycloak **26.8.x** (latest patch 26.8.3, Dec 2026); installing and operating the server are out of scope. The protocol background (grants, PKCE, tokens, scopes, logout) is in [[oauth2-oidc-primer]]; the full Spring side (resource server, role converter, login, service calls, tests) is in [[spring-security-keycloak]]; Spring basics are in [[jwt-authentication]] and [[spring-security-basics]].
 
 ## Key points
 
@@ -485,6 +485,11 @@ RealmResource realm = keycloak.realm("demo");
 ```
 - The object model mirrors the URL tree: `realm.users()`, `realm.clients()`, `realm.roles()`, `realm.groups()`, `realm.identityProviders()`, `realm.organizations()`, `realm.clientScopes()`, `realm.flows()`. Each returns a JAX-RS resource proxy; `toRepresentation()` reads, `update(rep)` writes.
 - `create(...)` returns a `Response`: close it, check for `201`, and get the new id with `CreatedResponseUtil.getCreatedId`. Failures throw `WebApplicationException` subclasses (`NotFoundException`, `ClientErrorException` with status 409 for duplicates).
+- As a Spring bean, declare it with `@Bean(destroyMethod = "close")` so the HTTP client is released; its connection settings are your own properties (e.g. `keycloak.admin.*`), the library reads no Spring config. `serverUrl` is the base URL without `/realms`.
+- Client-level operations take the client's internal UUID, not its `clientId`: resolve it first with `realm.clients().findByClientId("orders-api").getFirst().getId()`, then `realm.users().get(userId).roles().clientLevel(uuid).add(List.of(role))`.
+- A credential with `setTemporary(true)` forces a password change at first login; `realm.users().get(userId).executeActionsEmail(List.of("VERIFY_EMAIL"))` sends a required-actions email (SMTP must be configured).
+- It runs on RESTEasy; if that clashes with Jersey or another JAX-RS stack on the classpath, exclude the conflicting provider.
+- Every call is an HTTP round trip: cache read-heavy lookups. Before writing custom user-sync code, check whether the SCIM API (supported since 26.8) covers the provisioning.
 
 #### kcadm.sh (Admin CLI)
 Useful in CI and setup scripts next to your Java project:

@@ -5547,6 +5547,74 @@ ANIMS["chm-put-resize"] = el=>{
   }});
 };
 
+// ============ spring/security: keycloak-spring-flows
+ANIMS["keycloak-spring-flows"] = el=>{
+  // moves: [from, to, label]; hold: what each node keeps after this step
+  const ST = [
+    { t: ["Browser opens the app", "Браузер открывает приложение"], mv: [["br", "bff", "GET /orders"], ["bff", "br", "302 → /oauth2/authorization/keycloak"]],
+      en: "The user opens the server-side app (BFF). There is no session yet, so oauth2Login() answers with a redirect. Spring creates state, nonce and a PKCE code_verifier and keeps them in the HTTP session.",
+      ru: "Пользователь открывает серверное приложение (BFF). Сессии ещё нет, поэтому oauth2Login() отвечает редиректом. Spring создаёт state, nonce и PKCE code_verifier и хранит их в HTTP-сессии." },
+    { t: ["Login at Keycloak", "Вход в Keycloak"], mv: [["br", "kc", "/auth?code_challenge=…"], ["kc", "br", "302 ?code=…&state=…"], ["br", "bff", "/login/oauth2/code/keycloak"]],
+      en: "The browser goes to Keycloak's authorize endpoint with the PKCE code_challenge. The user enters the password (and OTP if the flow asks) on Keycloak's own page; the app never sees it. Keycloak redirects back to the BFF with a one-time authorization code.",
+      ru: "Браузер идёт на authorize endpoint Keycloak с PKCE code_challenge. Пользователь вводит пароль (и OTP, если этого требует flow) на странице самого Keycloak; приложение пароль не видит. Keycloak возвращает браузер в BFF с одноразовым authorization code." },
+    { t: ["Code for tokens", "Code в токены"], mv: [["bff", "kc", "POST /token code + secret + verifier"], ["kc", "bff", "access + refresh + ID token"]],
+      en: "Back-channel, server to server: the BFF sends the code, its client secret and the code_verifier to the token endpoint. Keycloak returns the access, refresh and ID tokens. They stay in the BFF's HTTP session; the browser gets only a session cookie.",
+      ru: "Обратный канал, сервер к серверу: BFF отправляет code, свой client secret и code_verifier на token endpoint. Keycloak возвращает access, refresh и ID токены. Они остаются в HTTP-сессии BFF; браузер получает только сессионную cookie." },
+    { t: ["API loads signing keys", "API загружает ключи подписи"], mv: [["api", "kc", "/.well-known + /certs"], ["kc", "api", "issuer + JWKS (public keys)"]],
+      en: "The resource server needs only issuer-uri. On first use it reads the discovery document and downloads the realm's public keys from JWKS, then caches them. It refetches only when a token arrives with an unknown kid (key rotation).",
+      ru: "Resource server нужен только issuer-uri. При первом использовании он читает discovery-документ и скачивает публичные ключи realm из JWKS, затем кэширует их. Повторно запрашивает только когда приходит токен с неизвестным kid (ротация ключей)." },
+    { t: ["BFF calls the API", "BFF вызывает API"], mv: [["bff", "api", "Authorization: Bearer <access>"], ["api", "bff", "200 [orders]"]],
+      en: "The BFF forwards the user's access token. The API checks it offline: signature with the cached key, exp, nbf, iss and aud. The Keycloak converter turns realm_access.roles into ROLE_* authorities, and hasRole / @PreAuthorize decide. Keycloak is not called.",
+      ru: "BFF передаёт access token пользователя. API проверяет его офлайн: подпись кэшированным ключом, exp, nbf, iss и aud. Конвертер для Keycloak превращает realm_access.roles в authorities ROLE_*, а решение принимают hasRole / @PreAuthorize. К Keycloak обращения нет." },
+    { t: ["Token expired: refresh", "Токен истёк: refresh"], mv: [["bff", "kc", "grant_type=refresh_token"], ["kc", "bff", "new access + refresh"]],
+      en: "Access tokens live about 5 minutes. When the stored one has expired, Spring's authorized client manager uses the refresh token before the next call, with no user interaction. With refresh-token rotation on, the old refresh token stops working.",
+      ru: "Access token живёт около 5 минут. Когда сохранённый истёк, менеджер авторизованных клиентов Spring перед следующим вызовом использует refresh token, без участия пользователя. При включённой ротации старый refresh token перестаёт работать." },
+    { t: ["Machine gets a token", "Сервис получает токен"], mv: [["job", "kc", "client_credentials id + secret"], ["kc", "job", "access token (service account)"]],
+      en: "No user here: the billing job authenticates as itself with the client-credentials grant. The token's roles come from the client's service-account user. Spring caches the token and asks for a new one only when it expires.",
+      ru: "Пользователя здесь нет: billing job аутентифицируется как сам себя через client credentials. Роли в токене берутся у service-account пользователя клиента. Spring кэширует токен и просит новый только когда он истекает." },
+    { t: ["Machine calls the API", "Сервис вызывает API"], mv: [["job", "api", "Bearer <service token>"], ["api", "job", "200"]],
+      en: "The same offline validation runs. An Audience mapper on the job's client must put orders-api into aud, otherwise the API rejects the token with 401. The interceptor on RestClient adds the header to every call.",
+      ru: "Работает та же офлайн-проверка. Audience mapper на клиенте job должен добавить orders-api в aud, иначе API отклонит токен с 401. Интерцептор на RestClient добавляет заголовок к каждому вызову." },
+    { t: ["Logout everywhere", "Выход везде"], mv: [["br", "bff", "POST /logout"], ["bff", "br", "302 → end_session?id_token_hint"], ["br", "kc", "end_session"], ["kc", "bff", "back-channel logout_token"]],
+      en: "RP-initiated logout clears the local session and sends the browser to Keycloak's end-session endpoint, which ends the SSO session too. Keycloak then POSTs a logout token to every client with a back-channel logout URL, and Spring drops the matching sessions. Issued access tokens stay valid until they expire.",
+      ru: "RP-initiated logout очищает локальную сессию и отправляет браузер на end-session endpoint Keycloak, который завершает и SSO-сессию. Затем Keycloak POST-ом отправляет logout token всем клиентам с back-channel logout URL, и Spring удаляет соответствующие сессии. Уже выданные access token действуют до истечения." }
+  ];
+  const L = { br: 76, bff: 228, kc: 380, api: 532, job: 684 };
+  const NAME = { br: ["Browser", "Браузер"], bff: ["BFF / web app", "BFF / веб-прилож."], kc: ["Keycloak", "Keycloak"], api: ["orders-api", "orders-api"], job: ["billing-job", "billing-job"] };
+  const ROLE = { br: "user", bff: "oauth2Login()", kc: "realm demo", api: "resourceServer()", job: "client_credentials" };
+  const HOLD = i => ({
+    br:  i >= 2 && i < 8 ? LL("session cookie only", "только cookie сессии") : "",
+    bff: i >= 2 && i < 8 ? LL("tokens in session", "токены в сессии") : i >= 8 ? LL("session ended", "сессия завершена") : "",
+    kc:  i >= 1 && i < 8 ? LL("SSO session", "SSO-сессия") : "",
+    api: i >= 3 ? LL("JWKS cached", "JWKS в кэше") : "",
+    job: i >= 6 ? LL("token cached", "токен в кэше") : ""
+  });
+  const MS = 1500, TOP = 112, GAP = 66;
+  return steppedAnim(el, { title: LL("Keycloak + Spring: login, API call, machine call", "Keycloak + Spring: вход, вызов API, вызов сервиса"), vb: [760, 400], steps: ST, stepMs: 8200, render(g, s, t, i){
+    const on = new Set(s.mv.flatMap(m => [m[0], m[1]]));
+    const hold = HOLD(i);
+    for(const k in L){
+      const x = L[k];
+      oR(g, x - 70, 8, 140, 46, on.has(k) ? "an-reg on" : "an-box", 8);
+      oT(g, x, 27, LL(...NAME[k]), "an-t an-b");
+      oT(g, x, 44, ROLE[k], "an-code");
+      if(hold[k]) oT(g, x, 72, hold[k], "an-m an-b");
+      E(g, "line", { x1: x, y1: 80, x2: x, y2: 360, class: "an-lane" });
+    }
+    s.mv.forEach((m, j)=>{
+      const [a, b, label] = m, start = j * MS;
+      if(t < start) return;
+      const cur = t < start + MS, k = easeIO(Math.min(1, (t - start) / (MS - 300)));
+      const y = TOP + j * GAP, dir = L[b] > L[a] ? 1 : -1, x1 = L[a] + 4 * dir, x2 = L[b] - 4 * dir;
+      E(g, "line", { x1, y1: y, x2, y2: y, class: cur ? "an-link2 on" : "an-link2" });
+      E(g, "polygon", { points: [[x2, y], [x2 - 10 * dir, y - 5], [x2 - 10 * dir, y + 5]].map(p => p.join(",")).join(" "), class: cur ? "an-sp" : "an-mark" });
+      oT(g, (x1 + x2) / 2, y - 9, label, "an-code" + (cur ? " an-b" : ""));
+      if(cur) E(g, "circle", { cx: x1 + (x2 - x1) * k, cy: y, r: 6, class: "an-dot an-flow" });
+    });
+    oT(g, 380, 388, LL("the browser never holds a token · the API never calls Keycloak per request", "браузер не хранит токены · API не ходит в Keycloak на каждый запрос"), "an-m");
+  }});
+};
+
 // ---- boot
 function boot(){ const start=(location.hash||"").slice(1); go(byId[start]?start:NOTES[0].id); if(start==="changes") showChanges();
   window.addEventListener("hashchange",()=>{ const id=location.hash.slice(1); if(id==="changes"){ if(VIEW!=="changes") showChanges(); return; } if(byId[id] && (id!==current||VIEW!=="note")) go(id); }); }
