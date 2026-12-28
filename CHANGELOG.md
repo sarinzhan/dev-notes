@@ -2,6 +2,9 @@
 
 What was added or changed in the vault, newest first. One line per change, with the pull request in brackets.
 
+## 2026-12-28
+- **Network routing animation:** one packet through a router in 10 steps (route lookup, ARP on both links, TTL, a new frame with new MACs and the same IPs), in Network routing (EN + RU). [#45](https://github.com/sarinzhan/dev-notes/pull/45)
+
 ## 2026-12-18
 - **New note: Spring Security with Keycloak** (EN + RU, `spring/security`): Spring Security 7.2 + Keycloak 26.8 from the Spring side — resource server with a Keycloak role converter and `aud` check, method security, `oauth2Login()` / BFF with RP-initiated and back-channel logout, PKCE, client credentials with `RestClient`, token relay vs token exchange, `spring-security-test` and Testcontainers, Boot properties, production checklist, troubleshooting; 1 animation of all the flows. Keycloak server administration: more `keycloak-admin-client` gotchas (client UUID lookup, temporary passwords, RESTEasy clashes, SCIM). [#44](https://github.com/sarinzhan/dev-notes/pull/44)
 

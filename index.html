@@ -4267,6 +4267,75 @@ ANIMS["arp-resolution"] = el=>{
   }});
 };
 
+// ============ networking: router-header-rewrite
+ANIMS["router-header-rewrite"] = el=>{
+  // A (10.0.1.10) → router R → B (10.0.2.15): ARP on each link, and the frame/packet headers at every step. Same hosts as the worked example in network-routing.
+  const MA = "aa:00:00:00:01:10", R0 = "ee:00:00:00:01:01", R1 = "ee:00:00:00:02:01", MB = "cc:00:00:00:02:15", BC = "ff:ff:ff:ff:ff:ff";
+  const unknown = LL("not known yet", "пока неизвестен"), gone = LL("removed", "снят");
+  const eA = "10.0.1.1 → " + R0, eR = "10.0.1.10 → " + MA, eB = "10.0.2.15 → " + MB;
+  const ST = [
+    { t: ["Look up the route", "Поиск маршрута"], on: "a", dst: unknown, src: MA, ttl: 64, hot: ["dip"],
+      en: "A wants to reach 10.0.2.15. That address is outside its own network 10.0.1.0/24, so the default route applies: send it via 10.0.1.1, the router.",
+      ru: "A хочет отправить пакет на 10.0.2.15. Этот адрес вне его сети 10.0.1.0/24, поэтому срабатывает маршрут по умолчанию: отправить через 10.0.1.1, то есть через маршрутизатор." },
+    { t: ["Check the ARP cache", "Проверка кеша ARP"], on: "a", dst: unknown, src: MA, ttl: 64, hot: ["dst"],
+      en: "To build the frame, A needs the MAC address of the next hop. That is the router, 10.0.1.1, not B. The ARP cache is empty, so the packet waits.",
+      ru: "Чтобы собрать кадр, A нужен MAC-адрес следующего хопа. Это маршрутизатор 10.0.1.1, а не B. Кеш ARP пуст, поэтому пакет ждёт." },
+    { t: ["ARP request: who is the router?", "ARP-запрос: кто маршрутизатор?"], on: "a", path: ["a", "r0"], dst: BC, src: MA, arp: "Who has 10.0.1.1? Tell 10.0.1.10", hot: ["dst", "arp"],
+      en: "A sends a broadcast frame: the destination ff:ff:ff:ff:ff:ff means everyone on this network. The frame carries an ARP question instead of an IP packet.",
+      ru: "A отправляет широковещательный кадр: назначение ff:ff:ff:ff:ff:ff означает всех в этой сети. В кадре лежит ARP-вопрос, а не IP-пакет." },
+    { t: ["ARP reply: the router answers", "ARP-ответ: маршрутизатор отвечает"], on: "r", path: ["r0", "a"], dst: MA, src: R0, arp: "10.0.1.1 is at " + R0, hot: ["dst", "src", "arp"], ca: [eA], cr: [eR],
+      en: "The router replies directly to A with the MAC address of its eth0. A saves it in the ARP cache. The router also remembers A's MAC from the request.",
+      ru: "Маршрутизатор отвечает напрямую A и сообщает MAC-адрес своего eth0. A сохраняет его в кеш ARP. Маршрутизатор тоже запоминает MAC A из запроса." },
+    { t: ["Frame 1: A to router", "Кадр 1: от A к маршрутизатору"], on: "a", path: ["a", "r0"], dst: R0, src: MA, ttl: 64, hot: ["dst"], ca: [eA], cr: [eR],
+      en: "Now the waiting packet can leave. The frame is addressed to the router's MAC, but the IP packet inside is addressed to B.",
+      ru: "Теперь ожидавший пакет может уйти. Кадр адресован на MAC маршрутизатора, а IP-пакет внутри — хосту B." },
+    { t: ["Router opens the frame", "Маршрутизатор снимает кадр"], on: "r", dst: gone, src: gone, ttl: 63, hot: ["dst", "src", "ttl"], ca: [eA], cr: [eR],
+      en: "The router drops the old frame header and reads the destination IP. It lowers the TTL from 64 to 63 and finds the route: 10.0.2.0/24 is directly connected to eth1.",
+      ru: "Маршрутизатор отбрасывает старый заголовок кадра и читает IP назначения. Он уменьшает TTL с 64 до 63 и находит маршрут: 10.0.2.0/24 напрямую подключена к eth1." },
+    { t: ["ARP request: who is B?", "ARP-запрос: кто B?"], on: "r", path: ["r1", "b"], dst: BC, src: R1, arp: "Who has 10.0.2.15? Tell 10.0.2.1", hot: ["dst", "src", "arp"], ca: [eA], cr: [eR],
+      en: "B is on the same network as eth1, so the router asks for the MAC of B itself. This is a new question on the second network; A never sees it.",
+      ru: "B находится в одной сети с eth1, поэтому маршрутизатор спрашивает MAC самого B. Это новый вопрос во второй сети; A его никогда не увидит." },
+    { t: ["ARP reply: B answers", "ARP-ответ: B отвечает"], on: "b", path: ["b", "r1"], dst: R1, src: MB, arp: "10.0.2.15 is at " + MB, hot: ["dst", "src", "arp"], ca: [eA], cr: [eR, eB],
+      en: "B replies with its MAC address, and the router saves it.",
+      ru: "B отвечает своим MAC-адресом, и маршрутизатор его сохраняет." },
+    { t: ["Frame 2: router to B", "Кадр 2: от маршрутизатора к B"], on: "r", path: ["r1", "b"], dst: MB, src: R1, ttl: 63, hot: ["dst", "src"], ca: [eA], cr: [eR, eB],
+      en: "The router puts the same packet into a new frame. Both MAC addresses are different from frame 1. Both IP addresses are the same.",
+      ru: "Маршрутизатор кладёт тот же пакет в новый кадр. Оба MAC-адреса отличаются от кадра 1. Оба IP-адреса те же." },
+    { t: ["B receives the packet", "B получает пакет"], on: "b", dst: MB, src: R1, ttl: 63, hot: ["dip"], ca: [eA], cr: [eR, eB],
+      en: "The frame has B's MAC and the packet has B's IP, so B accepts it and passes the data up. The reply goes back the same way with source and destination swapped.",
+      ru: "В кадре MAC B, в пакете IP B, поэтому B принимает его и передаёт данные выше. Ответ идёт обратно тем же путём, источник и назначение меняются местами." }
+  ];
+  const X = { a: 96, r0: 310, r1: 450, b: 664 }, Y = 112;
+  return steppedAnim(el, { title: LL("Through a router: MACs change, IPs do not", "Через маршрутизатор: MAC меняются, IP — нет"), vb: [760, 476], steps: ST, stepMs: 6500, render(g, s, t){
+    const k = easeIO(Math.min(1, t / 1400)), hot = f => s.hot.includes(f);
+    // topology
+    E(g, "line", { x1: 176, y1: Y, x2: 240, y2: Y, class: "an-link2" }); E(g, "line", { x1: 520, y1: Y, x2: 584, y2: Y, class: "an-link2" });
+    const node = (id, x, w, name) => { oR(g, x, 16, w, 116, s.on === id ? "an-reg on" : "an-box"); oT(g, x + w / 2, 38, name, "an-t an-b"); };
+    node("a", 16, 160, LL("host A", "хост A")); node("r", 240, 280, LL("router R", "маршрутизатор R")); node("b", 584, 160, LL("host B", "хост B"));
+    [[X.a, "10.0.1.10", MA], [X.r0, "eth0 10.0.1.1", R0], [X.r1, "eth1 10.0.2.1", R1], [X.b, "10.0.2.15", MB]].forEach(([x, ip, mac])=>{ oT(g, x, 58, ip, "an-code"); oT(g, x, 76, mac, "an-m"); });
+    if(s.path){ const [p, q] = s.path, x = X[p] + (X[q] - X[p]) * k; oR(g, x - 22, Y - 11, 44, 22, "an-dot an-flow", 11); oT(g, x, Y + 4, s.arp ? "ARP" : "IP", "an-dot-t"); }
+    // ARP caches
+    [[16, LL("A's ARP cache", "кеш ARP хоста A"), s.ca], [384, LL("R's ARP cache", "кеш ARP маршрутизатора R"), s.cr]].forEach(([x, name, rows])=>{
+      oR(g, x, 148, 360, 64, "an-box"); oT(g, x + 12, 166, name, "an-m an-b", "start");
+      if(!rows) oT(g, x + 12, 186, LL("(empty)", "(пусто)"), "an-m", "start"); else rows.forEach((r, j)=> oT(g, x + 12, 186 + j * 17, r, "an-code", "start"));
+    });
+    // the frame, with the packet (or the ARP message) nested in it
+    const field = (f, x, y, w, name, val) => { oR(g, x, y, w, 40, hot(f) ? "an-reg on" : "an-box", 6); oT(g, x + 12, y + 24, name, "an-m", "start"); oT(g, x + w - 12, y + 24, val, "an-code" + (hot(f) ? " an-b" : ""), "end"); };
+    oR(g, 16, 228, 728, 232, "an-frame" + (s.dst === unknown || s.dst === gone ? " reb" : ""), 10);
+    oT(g, 380, 250, LL("Ethernet frame (L2)", "Ethernet-кадр (L2)"), "an-t an-b");
+    field("dst", 32, 262, 344, LL("destination MAC", "MAC назначения"), s.dst); field("src", 384, 262, 344, LL("source MAC", "MAC источника"), s.src);
+    oR(g, 32, 312, 696, 132, "an-hl", 8).style.strokeWidth = 0;
+    if(s.arp){
+      oT(g, 380, 340, LL("ARP message (no IP packet inside)", "ARP-сообщение (IP-пакета внутри нет)"), "an-t an-b");
+      oR(g, 48, 364, 664, 40, "an-reg on", 6); oT(g, 380, 388, s.arp, "an-code an-b");
+    } else {
+      oT(g, 380, 334, LL("IP packet (L3)", "IP-пакет (L3)"), "an-t an-b");
+      field("sip", 48, 344, 242, LL("source IP", "IP источника"), "10.0.1.10"); field("dip", 298, 344, 242, LL("destination IP", "IP назначения"), "10.0.2.15"); field("ttl", 548, 344, 164, "TTL", s.ttl);
+      oR(g, 48, 392, 664, 40, "an-box", 6); oT(g, 380, 416, LL("TCP / UDP / ICMP data", "данные TCP / UDP / ICMP"), "an-t");
+    }
+  }});
+};
+
 // ============ networking: traceroute-ttl
 ANIMS["traceroute-ttl"] = el=>{
   // Your host → R1 → R2 → R3 → server. Each probe has TTL+1; the router where TTL hits 0 answers with ICMP Time Exceeded.
