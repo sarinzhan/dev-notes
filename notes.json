@@ -7295,7 +7295,7 @@
     "ip-packet-structure",
     "linux-networking"
    ],
-   "words": 1033,
+   "words": 1036,
    "ru": "notes-ru/networking/ip-layer/network-routing.md",
    "title_ru": "Маршрутизация: таблицы, longest-prefix match и шлюз по умолчанию"
   },
