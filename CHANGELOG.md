@@ -3,6 +3,7 @@
 What was added or changed in the vault, newest first. One line per change, with the pull request in brackets.
 
 ## 2026-12-28
+- **New note: Linux networking guide** (EN + RU, `devops/linux`): hands-on companion to the Linux networking stack note — path of a packet, TCP/IP layers, 15 interface types with commands, routing, ARP, DNS, ports, firewall and NAT, permanent configuration, troubleshooting, and 3 labs with network namespaces (cable, router, bridge); reuses the router animation. [#46](https://github.com/sarinzhan/dev-notes/pull/46)
 - **Network routing animation:** one packet through a router in 10 steps (route lookup, ARP on both links, TTL, a new frame with new MACs and the same IPs), in Network routing (EN + RU). [#45](https://github.com/sarinzhan/dev-notes/pull/45)
 
 ## 2026-12-18

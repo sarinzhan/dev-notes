@@ -71,4 +71,4 @@ EOF
 - `TIME_WAIT` piles up when a client opens a new connection per request; use a connection pool ([[hikaricp-pool-sizing]], [[rest-clients]]).
 - `netstat` is deprecated and often missing from minimal images; learn `ss`. Inside a container `ss` may be absent too; use `nsenter` from the host ([[linux-architecture-and-kernel]]).
 - Published Docker ports are reachable from outside even with `ufw` enabled.
-- Related: [[linux-commands]], [[docker-swarm]], [[rest-and-http]].
+- Related: [[linux-networking-guide]] (step-by-step commands and namespace labs), [[linux-commands]], [[docker-swarm]], [[rest-and-http]].

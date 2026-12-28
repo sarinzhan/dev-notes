@@ -71,4 +71,4 @@ EOF
 - `TIME_WAIT` накапливается, когда клиент открывает новое соединение на каждый запрос; используй пул соединений ([[hikaricp-pool-sizing]], [[rest-clients]]).
 - `netstat` устарел и часто отсутствует в минимальных образах; учи `ss`. Внутри контейнера `ss` тоже может не быть; используй `nsenter` с хоста ([[linux-architecture-and-kernel]]).
 - Опубликованные порты Docker доступны снаружи даже при включённом `ufw`.
-- Связанные заметки: [[linux-commands]], [[docker-swarm]], [[rest-and-http]].
+- Связанные заметки: [[linux-networking-guide]] (команды по шагам и лабораторные с namespaces), [[linux-commands]], [[docker-swarm]], [[rest-and-http]].
