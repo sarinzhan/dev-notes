@@ -33,6 +33,10 @@ Two subnets joined by router R (`eth0 10.0.1.1`, `eth1 10.0.2.1`). App host A `1
 4. B replies to `10.0.1.10`; its own default route sends the reply via `10.0.2.1`; R delivers it on `eth0`.
 5. If B had a wrong gateway, A's SYN arrives and B's SYN-ACK leaves into nowhere: from A this looks like a connect timeout, though `tcpdump` on B shows the SYN arriving.
 
+```anim
+router-header-rewrite
+```
+
 ### Private IPs and NAT on the way out: airline Wi-Fi
 - A passenger's laptop joins the cabin Wi-Fi and gets `10.20.0.57/22` by DHCP, with gateway `10.20.0.1` (the aircraft's server). Hundreds of other laptops on the plane share the same private range, and so do thousands of other planes; private addresses are not unique and never routed on the internet.
 - Laptop → `10.20.0.1`: the onboard router has a default route via the satellite link and performs **SNAT**: source `10.20.0.57:51000` becomes its own address, for example `100.72.4.9:23011`, and the mapping is recorded in its NAT table.
