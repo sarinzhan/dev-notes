@@ -227,6 +227,7 @@ Ordered bottom-up by layer: overview notes on top, deeper notes further down. Se
 
 ### tools
 - [x] linux-networking (stays in devops/linux; link from here)
+- [x] linux-networking-guide (devops/linux) — hands-on guide: interfaces, interface types, routing, ARP, DNS, ports, firewall, persistence, troubleshooting, 3 namespace labs
 - [x] network-debugging-toolkit — curl, dig, nc, ss, tcpdump, traceroute, mtr with recipes
 - [x] tcpdump — BPF filters, reading handshakes and DNS, pcap + Wireshark, capturing in containers
 - [ ] wireshark — course section 9 (later)
