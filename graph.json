@@ -1865,6 +1865,19 @@
    ]
   },
   {
+   "id": "linux-networking-guide",
+   "sec": "devops",
+   "sub": "linux",
+   "title": "Linux networking guide: interfaces, routing and namespaces in practice",
+   "tags": [
+    "linux",
+    "networking",
+    "iproute2",
+    "namespaces",
+    "troubleshooting"
+   ]
+  },
+  {
    "id": "linux-networking",
    "sec": "devops",
    "sub": "linux",
@@ -4944,6 +4957,10 @@
   {
    "source": "arp",
    "target": "ip-addressing-and-nat"
+  },
+  {
+   "source": "arp",
+   "target": "linux-networking-guide"
   },
   {
    "source": "arp",
@@ -8879,6 +8896,10 @@
   },
   {
    "source": "dns-resolution",
+   "target": "linux-networking-guide"
+  },
+  {
+   "source": "dns-resolution",
    "target": "load-balancers-l4-vs-l7"
   },
   {
@@ -9116,6 +9137,10 @@
   {
    "source": "docker-networking",
    "target": "linux-networking"
+  },
+  {
+   "source": "docker-networking",
+   "target": "linux-networking-guide"
   },
   {
    "source": "docker-networking",
@@ -11427,6 +11452,10 @@
   },
   {
    "source": "ip-addressing-and-nat",
+   "target": "linux-networking-guide"
+  },
+  {
+   "source": "ip-addressing-and-nat",
    "target": "load-balancers-l4-vs-l7"
   },
   {
@@ -12479,6 +12508,10 @@
   },
   {
    "source": "linux-commands",
+   "target": "linux-networking-guide"
+  },
+  {
+   "source": "linux-commands",
    "target": "linux-processes"
   },
   {
@@ -12492,6 +12525,10 @@
   {
    "source": "linux-memory-filesystems-io",
    "target": "syscalls-and-file-descriptors"
+  },
+  {
+   "source": "linux-networking",
+   "target": "linux-networking-guide"
   },
   {
    "source": "linux-networking",
@@ -12523,6 +12560,26 @@
   },
   {
    "source": "linux-networking",
+   "target": "virtualization-and-containers"
+  },
+  {
+   "source": "linux-networking-guide",
+   "target": "network-debugging-toolkit"
+  },
+  {
+   "source": "linux-networking-guide",
+   "target": "network-routing"
+  },
+  {
+   "source": "linux-networking-guide",
+   "target": "osi-and-tcp-ip-models"
+  },
+  {
+   "source": "linux-networking-guide",
+   "target": "tcpdump"
+  },
+  {
+   "source": "linux-networking-guide",
    "target": "virtualization-and-containers"
   },
   {

@@ -4773,6 +4773,37 @@
    "title_ru": "Память, файловые системы и ввод-вывод в Linux"
   },
   {
+   "id": "linux-networking-guide",
+   "sec": "devops",
+   "sub": "linux",
+   "title": "Linux networking guide: interfaces, routing and namespaces in practice",
+   "tags": [
+    "linux",
+    "networking",
+    "iproute2",
+    "namespaces",
+    "troubleshooting"
+   ],
+   "learned": "2026-12-28",
+   "path": "notes/devops/linux/linux-networking-guide.md",
+   "links": [
+    "arp",
+    "dns-resolution",
+    "docker-networking",
+    "ip-addressing-and-nat",
+    "linux-commands",
+    "linux-networking",
+    "network-debugging-toolkit",
+    "network-routing",
+    "osi-and-tcp-ip-models",
+    "tcpdump",
+    "virtualization-and-containers"
+   ],
+   "words": 3440,
+   "ru": "notes-ru/devops/linux/linux-networking-guide.md",
+   "title_ru": "Практическое руководство по сети в Linux: интерфейсы, маршруты и namespaces"
+  },
+  {
    "id": "linux-networking",
    "sec": "devops",
    "sub": "linux",
@@ -4794,10 +4825,11 @@
     "java-nio",
     "linux-architecture-and-kernel",
     "linux-commands",
+    "linux-networking-guide",
     "rest-and-http",
     "rest-clients"
    ],
-   "words": 911,
+   "words": 917,
    "ru": "notes-ru/devops/linux/linux-networking.md",
    "title_ru": "Сетевой стек Linux"
   },
